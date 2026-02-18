@@ -1,0 +1,81 @@
+
+   # Retail Order Management System
+
+## Description
+Spring Boot-based Retail Order Management System to manage categories, products, customers, and orders with stock handling and reporting features.
+
+## Setup
+1. Create MySQL database:
+```sql
+CREATE DATABASE retail_order_db;
+Update application.properties with your DB credentials.
+
+Run the project:
+
+mvn spring-boot:run
+API Endpoints
+Categories
+GET /api/categories → List all
+
+GET /api/categories/{id} → Get by ID
+
+POST /api/categories → Create
+
+PUT /api/categories/{id} → Update
+
+DELETE /api/categories/{id} → Soft delete
+
+Products
+GET /api/products → List all active
+
+GET /api/products/{id} → Get by ID
+
+GET /api/products/category/{categoryId} → By category
+
+GET /api/products/search?keyword=xyz → Search by name
+
+POST /api/products → Create
+
+PUT /api/products/{id} → Update
+
+PUT /api/products/{id}/stock?quantity=50 → Update stock
+
+DELETE /api/products/{id} → Soft delete
+
+Customers
+GET /api/customers → List all
+
+GET /api/customers/{id} → Get by ID
+
+GET /api/customers/search?email=xyz → Search
+
+POST /api/customers → Register
+
+PUT /api/customers/{id} → Update
+
+DELETE /api/customers/{id} → Deactivate
+
+Orders
+GET /api/orders → List all
+
+GET /api/orders/{id} → Get with items
+
+GET /api/orders/customer/{customerId} → By customer
+
+GET /api/orders/status/{status} → By status
+
+POST /api/orders → Place order
+
+PUT /api/orders/{id}/status?status=CONFIRMED → Update status
+
+DELETE /api/orders/{id} → Cancel order
+
+Notes
+No Lombok, all getters/setters explicit
+
+Handles exceptions for resource not found & insufficient stock
+
+Test APIs using Postman
+
+Author
+Sathvika /2400032790
